@@ -1,11 +1,30 @@
-<ng-container *ngIf="drinks$ | async as drinks else loading">
-    <h1>L'océan apporte sa réponse</h1>
-    <img src="assets/pirate_hasard.webp" alt="Le hasard fait bien les chose. Probablement." class="responsive-img">
-    <p>Après d'intenses palabres, <s>le conseil des sages</s> le conseil tout court te recommande les breuvages suivants :</p>
-    <div *ngFor="let drink of drinks" class="drink">
-        <drink-card [drink]="drink"></drink-card>
+<ng-container *ngIf="suggestions$ | async as suggestions else loading">
+    <header class="text-center mb-4">
+        <img src="assets/pirate_hasard.webp" alt="" class="border-circle" width="128" height="128">
+        <h1 class="text-3xl mt-3 mb-2">L'océan apporte sa réponse</h1>
+        <p class="m-0 text-600" *ngIf="suggestions.length; else empty">
+            Sélectionne une proposition pour découvrir sa fiche.
+        </p>
+        <ng-template #empty>Aucune boisson disponible pour le moment.</ng-template>
+    </header>
+    <div class="suggestions">
+        <details *ngFor="let suggestion of suggestions" class="surface-card border-round shadow-1">
+            <summary class="flex align-items-center justify-content-between gap-3 p-3 cursor-pointer">
+                <span class="flex flex-column gap-2">
+                    <span class="deity text-primary font-medium">{{ suggestion.deity }} propose</span>
+                    <strong class="text-xl">{{ suggestion.drink.name }}</strong>
+                    <span class="text-600" *ngIf="suggestion.drink.producer">{{ suggestion.drink.producer.name }}</span>
+                    <span class="flex flex-wrap gap-2 text-sm">
+                        <span *ngIf="suggestion.drink.style">{{ suggestion.drink.style.name }}</span>
+                        <span>{{ suggestion.drink.abv | abv }}</span>
+                    </span>
+                </span>
+                <i class="pi pi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <drink-card [drink]="suggestion.drink"></drink-card>
+        </details>
     </div>
 </ng-container>
 <ng-template #loading>
-    <h2>L'Oracle réfléchit encore. La soif, tout ça...</h2>
+    <h2 class="text-center">L'Oracle réfléchit encore. La soif, tout ça...</h2>
 </ng-template>

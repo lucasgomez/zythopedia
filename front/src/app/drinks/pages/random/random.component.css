@@ -1,7 +1,30 @@
-.drink {
-    padding-bottom: 10px;
+:host {
+    display: block;
+    width: 100%;
+    max-width: 72rem;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 1rem;
+    font-family: var(--font-family);
+    color: var(--text-color);
 }
-.responsive-img {
-    max-width: 100%;
-    height: auto;
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+
+details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary i {
+    transform: rotate(180deg);
 }
